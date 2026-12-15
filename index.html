@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MAKE AI — your intelligent workspace.">
+  <title>MAKE AI — Your AI Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">M</div><span>MAKE <b>AI</b></span><button class="icon-btn sidebar-close" id="closeSidebar" aria-label="Close sidebar">×</button></div>
+    <button class="new-chat" id="newChat"><span>＋</span> New chat <kbd>⌘ K</kbd></button>
+    <div class="side-label">WORKSPACE</div>
+    <button class="side-link active"><span>◈</span> Chat</button>
+    <button class="side-link" id="historyLink"><span>◷</span> History</button>
+    <div class="side-label history-label">RECENT CHATS</div>
+    <div class="recent-list" id="recentList"><p class="empty-history">Your conversations will appear here.</p></div>
+    <div class="sidebar-bottom">
+      <div class="plan-card"><div class="plan-icon">✦</div><div><strong>MAKE AI</strong><small>Your ideas, amplified.</small></div></div>
+      <button class="profile-row" id="settingsBtn"><div class="avatar">P</div><div><strong>Personal workspace</strong><small>Settings & preferences</small></div><span>···</span></button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="icon-btn menu-btn" id="openSidebar" aria-label="Open menu">☰</button><div class="mobile-brand">MAKE <b>AI</b></div><div class="model-wrap"><button class="model-select" id="modelToggle">MAKE AI <span class="model-badge">BETA</span><span class="chevron">⌄</span></button><div class="model-menu hidden" id="modelMenu"><button data-model="MAKE AI">✦ <span><b>MAKE AI</b><small>Default assistant</small></span></button><button data-model="GPT provider">◉ <span><b>GPT provider</b><small>Connect an API provider</small></span></button><button data-model="Gemini provider">✧ <span><b>Gemini provider</b><small>Connect an API provider</small></span></button><button data-model="Claude provider">◇ <span><b>Claude provider</b><small>Connect an API provider</small></span></button></div></div><div class="top-actions"><span class="status-dot"></span><span class="status-text">Workspace</span><button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☼</button></div></header>
+    <section class="chat-area" id="chatArea">
+      <div class="welcome" id="welcome"><div class="welcome-orb"><span>✳</span></div><p class="eyebrow">YOUR AI WORKSPACE</p><h1>What can I help<br><em>you create?</em></h1><p class="welcome-sub">Ideas start here. Ask anything, explore possibilities, and make something amazing.</p>
+        <div class="suggestions"><button class="suggestion" data-prompt="Explain a complex topic in simple words"><span>✧</span><b>Learn something</b><small>Make complex ideas simple</small></button><button class="suggestion" data-prompt="Help me brainstorm a creative project"><span>⌁</span><b>Brainstorm ideas</b><small>Explore what's possible</small></button><button class="suggestion" data-prompt="Help me write a professional email"><span>✎</span><b>Write something</b><small>Find the right words</small></button><button class="suggestion" data-prompt="Help me build a website using HTML CSS and JavaScript"><span>⌘</span><b>Build with code</b><small>Turn ideas into projects</small></button></div>
+      </div>
+      <div class="messages hidden" id="messages" aria-live="polite"></div>
+    </section>
+    <footer class="composer-wrap"><form class="composer" id="chatForm"><textarea id="promptInput" rows="1" placeholder="Message MAKE AI..." aria-label="Message MAKE AI"></textarea><div class="composer-tools"><div class="composer-hint"><span>↵</span> to send · Shift + ↵ for new line</div><button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">↑</button></div></form><p class="disclaimer">MAKE AI can make mistakes. Verify important information.</p></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+<script src="js/chat.js"></script>
+</body></html>
