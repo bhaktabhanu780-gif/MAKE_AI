@@ -1,0 +1,15 @@
+const $ = (s) => document.querySelector(s);
+const toast = (message) => { const el=$('#toast'); el.textContent=message; el.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>el.classList.remove('show'),2200); };
+$('#newChat').addEventListener('click',()=>{ $('#messages').innerHTML=''; $('#messages').classList.add('hidden'); $('#welcome').classList.remove('hidden'); $('#promptInput').focus(); });
+$('#themeToggle').addEventListener('click',()=>{document.body.classList.toggle('light');localStorage.setItem('makeai-theme',document.body.classList.contains('light')?'light':'dark');});
+if(localStorage.getItem('makeai-theme')==='light') document.body.classList.add('light');
+$('#modelToggle').addEventListener('click',()=>$('#modelMenu').classList.toggle('hidden'));
+document.addEventListener('click',(e)=>{if(!e.target.closest('.model-wrap'))$('#modelMenu').classList.add('hidden');});
+document.querySelectorAll('[data-model]').forEach(btn=>btn.addEventListener('click',()=>{ $('#modelToggle').innerHTML=btn.dataset.model+' <span class="model-badge">BETA</span><span class="chevron">⌄</span>'; $('#modelMenu').classList.add('hidden'); toast('Provider selection is a UI preview. API connection comes next.'); }));
+$('#openSidebar').addEventListener('click',()=>$('#sidebar').classList.add('open'));
+$('#closeSidebar').addEventListener('click',()=>$('#sidebar').classList.remove('open'));
+$('#settingsBtn').addEventListener('click',()=>toast('Settings are coming in the next build.'));
+$('#historyLink').addEventListener('click',()=>toast('Your recent conversations are listed in the sidebar.'));
+document.querySelectorAll('[data-prompt]').forEach(btn=>btn.addEventListener('click',()=>{ $('#promptInput').value=btn.dataset.prompt; $('#promptInput').focus(); }));
+const input=$('#promptInput'); input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,160)+'px';});
+input.addEventListener('keydown',(e)=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#chatForm').requestSubmit();}});
